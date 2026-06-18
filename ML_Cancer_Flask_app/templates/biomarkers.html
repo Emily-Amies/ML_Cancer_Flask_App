@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biomarker Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #3498db;
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f8fbff;
+        }
+
+        .prediction {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Biomarker Report</h1>
+
+        <p>
+            Top contributing biomarkers for each uploaded sample based on
+            gene expression values and model-derived feature importance.
+        </p>
+
+        {% for sample in results %}
+
+        <h2>{{ sample.sample }}</h2>
+
+        <div class="prediction">
+            Predicted Tumour Type: {{ sample.prediction }}
+        </div>
+
+        <table>
+
+            <tr>
+                <th>Gene</th>
+                <th>Expression</th>
+                <th>Contribution Score</th>
+            </tr>
+
+            {% for biomarker in sample.biomarkers %}
+
+            <tr>
+                <td>{{ biomarker.gene }}</td>
+                <td>{{ biomarker.expression }}</td>
+                <td>{{ biomarker.contribution }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% endfor %}
+
+        <br>
+
+        <a href="/">
+            <button>Upload Another File</button>
+        </a>
+
+        <div class="footer">
+            Clinical Bioinformatics Capstone Project<br>
+            Biomarker contributions estimated using gene expression × model importance.
+        </div>
+
+    </div>
+
+</body>
+
+</html>

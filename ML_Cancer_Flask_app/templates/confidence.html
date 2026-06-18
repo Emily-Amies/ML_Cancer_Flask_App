@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Confidence</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f8fbff;
+        }
+
+        .high {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: #f57c00;
+            font-weight: bold;
+        }
+
+        .low {
+            color: #c62828;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Prediction Confidence</h1>
+
+        <table>
+
+            <tr>
+                <th>Sample</th>
+                <th>Prediction</th>
+                <th>Confidence</th>
+            </tr>
+
+            {% for result in results %}
+            <tr>
+
+                <td>{{ result.sample }}</td>
+
+                <td>{{ result.prediction }}</td>
+
+                <td>
+                    {% if result.confidence >= 95 %}
+                    <span class="high">{{ result.confidence }}%</span>
+                    {% elif result.confidence >= 80 %}
+                    <span class="medium">{{ result.confidence }}%</span>
+                    {% else %}
+                    <span class="low">{{ result.confidence }}%</span>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <br>
+
+        <a href="/plot">
+            <button>Back to PCA Plot</button>
+        </a>
+
+    </div>
+
+</body>
+
+</html>

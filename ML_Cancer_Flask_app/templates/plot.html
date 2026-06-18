@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCA Projection Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .plot {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .plot img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="status">
+            Results Ready
+        </div>
+
+        <h1>PCA Projection of Uploaded Samples</h1>
+
+        <p>
+            Uploaded samples are displayed as black X markers and labelled with their predicted tumour classifications.
+        </p>
+
+        <div class="plot">
+            <img src="{{ url_for('static', filename='pca_plot.png') }}" alt="PCA Projection">
+        </div>
+
+        <br>
+
+        <a href="/">
+            <button>Analyse Another File</button>
+        </a>
+
+        <div class="footer">
+            Clinical Bioinformatics Capstone Project<br>
+            Random Forest classifier trained on PCA-transformed RNA-Seq expression data.
+        </div>
+
+    </div>
+
+</body>
+
+</html>

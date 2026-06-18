@@ -1,0 +1,9 @@
+Flask
+pandas==3.0.3
+numpy==1.26.4
+matplotlib==3.10.9
+seaborn==0.13.2
+scikit-learn==1.9.0
+scipy==1.17.1
+joblib==1.5.3
+python-json-logger==4.1.0

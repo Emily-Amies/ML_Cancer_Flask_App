@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RNA-Seq Results</title>
+</head>
+<body>
+    <h1>RNA-Seq Classification Results</h1>
+
+    <h2>Uploaded file</h2>
+    <p>{{ filename }}</p>
+
+    <h2>Summary</h2>
+    <p>Number of samples analysed: {{ n_samples }}</p>
+
+    <h2>Predictions</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Sample</th>
+            <th>Predicted tumour type</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ result.sample }}</td>
+            <td>{{ result.prediction }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>PCA Projection</h2>
+
+    <p>
+        Uploaded samples are shown as black crosses over the training cohort PCA plot.
+    </p>
+
+    <img src="{{ url_for('static', filename='pca_plot.png') }}" width="900">
+
+    <br><br>
+
+    <a href="/">Upload another file</a>
+</body>
+</html>
